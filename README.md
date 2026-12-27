@@ -2,6 +2,8 @@
 
 GTK4 visual diff and merge tool (based on [Meld](https://meld.app/)), with the shared suite Profile menu via `gtk-theme`.
 
+Print the open comparison with **File → Print…** or `Ctrl+P`.
+
 Created by Kevin Hinds
 
 ## Build

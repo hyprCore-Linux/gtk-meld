@@ -294,6 +294,13 @@
             <child>
               <object class="GtkShortcutsShortcut">
                 <property name="visible">True</property>
+                <property name="action-name">win.print</property>
+                <property name="title" translatable="yes" context="shortcut window">Print comparison</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="visible">True</property>
                 <property name="action-name">view.save-all</property>
                 <property name="title" translatable="yes" context="shortcut window">Save all files in comparison</property>
               </object>

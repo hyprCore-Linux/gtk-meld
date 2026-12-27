@@ -187,6 +187,10 @@
           <attribute name="label" translatable="yes">_Open Externally</attribute>
           <attribute name="action">view.open-external</attribute>
         </item>
+        <item>
+          <attribute name="label" translatable="yes">_Print…</attribute>
+          <attribute name="action">win.print</attribute>
+        </item>
       </section>
       <section>
         <attribute name="id">refresh-section</attribute>

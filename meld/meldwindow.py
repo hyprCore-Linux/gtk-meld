@@ -110,6 +110,7 @@ class MeldWindow(Adw.ApplicationWindow):
             ("close", self.action_close),
             ("new-tab", self.action_new_tab),
             ("stop", self.action_stop),
+            ("print", self.action_print),
         )
         for name, callback in actions:
             action = Gio.SimpleAction.new(name, None)
@@ -136,6 +137,7 @@ class MeldWindow(Adw.ApplicationWindow):
 
         # Initialise sensitivity for important actions
         self.lookup_action("stop").set_enabled(False)
+        self.lookup_action("print").set_enabled(False)
 
         # Fake out the spinner on Windows or X11 forwarding. See Gitlab
         # issues #133 and #507.
@@ -356,6 +358,7 @@ class MeldWindow(Adw.ApplicationWindow):
 
         newtab = tabview.get_selected_page()
         if not newtab:
+            self._sync_print_action()
             return
 
         newdoc = newtab.get_child()
@@ -370,6 +373,7 @@ class MeldWindow(Adw.ApplicationWindow):
             self.view_toolbar.append(newdoc.toolbar_actions)
 
         self._sync_window_title()
+        self._sync_print_action()
 
     def _sync_window_title(self) -> None:
         """Window title drives Hyprland: diffs fill HDMI; the launcher stays compact.
@@ -405,6 +409,21 @@ class MeldWindow(Adw.ApplicationWindow):
             self.fullscreen()
         elif is_full:
             self.unfullscreen()
+
+    def action_print(self, *args):
+        doc = self.current_doc()
+        if isinstance(doc, (FileDiff, DirDiff, ImageDiff, VcView)):
+            from meld.printutil import print_doc
+
+            print_doc(self, doc)
+
+    def _sync_print_action(self) -> None:
+        action = self.lookup_action("print")
+        if action is None:
+            return
+        page = self.tabview.get_selected_page()
+        child = page.get_child() if page else None
+        action.set_enabled(isinstance(child, (FileDiff, DirDiff, ImageDiff, VcView)))
 
     def action_stop(self, *args):
         # TODO: This is the only window-level action we have that still
